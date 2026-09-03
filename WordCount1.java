@@ -29,7 +29,7 @@ public class WordCount1 {
     }
   }
 
-    public static class IntSumCombiner
+  public static class IntSumCombiner
        extends Reducer<Text,IntWritable,Text,IntWritable> { 
     private IntWritable result = new IntWritable();
 
@@ -44,7 +44,6 @@ public class WordCount1 {
       context.write(key, result);
     }
   }
-
     
   public static class IntSumReducer
        extends Reducer<Text,IntWritable,Text,IntWritable> { 
@@ -58,9 +57,7 @@ public class WordCount1 {
         sum += val.get();
       }
       result.set(sum);
-        if ( sum > 5) {
       context.write(key, result);
-        }
     }
   }
 
