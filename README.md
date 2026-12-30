@@ -1,3 +1,26 @@
+# Counting frequent links with Hadoop MapReduce
+
+[UrlCount.java](UrlCount.java) scans HTML for double-quoted `href` values and reports destinations that occur **more than five times** across the input.
+
+## Why the filter belongs in the reducer
+
+A link can occur three times in each of two partitions. Filtering locally would discard both partial counts. The combiner sums all local occurrences, and the reducer applies the threshold only after it receives the complete total of six.
+
+| Stage | Input | Output |
+| --- | --- | --- |
+| Mapper | A line of HTML | One key-value pair per matched destination |
+| Combiner | Local counts for a destination | Partial sum |
+| Reducer | Partial sums from all partitions | Destination and total when the count exceeds five |
+
+The key is the literal attribute value. A relative path and a full URL remain distinct even if they resolve to the same page.
+
+[Solution notes](SOLUTION.md) · [Build rules](Makefile) · [Original WordCount example](WordCount1.java)
+
+---
+
+<details>
+<summary>Original course instructions and setup</summary>
+
 # Lab 2 - Convert WordCount to UrlCount
 
 In this lab, you're going to take WordCount (an existing Hadoop application that is extensively described in the [Hadoop tutorial](https://hadoop.apache.org/docs/r3.3.6/hadoop-mapreduce-client/hadoop-mapreduce-client-core/MapReduceTutorial.html)) and modify it into UrlCount. You can either approach the lab as native Java-hadoop application or use the [Hadoop streaming API](https://www.michael-noll.com/tutorials/writing-an-hadoop-mapreduce-program-in-python/) to implement the lab in Python.
@@ -112,3 +135,5 @@ mw-data:TemplateStyles:r999302996 110
 You should also include a comparison of the 2-node and 4-node execution time. Discuss the execution times and any suprising outcomes.
 
 Commit your code by the due state with the `SOLUTION.md` file and push it to Github. Make certain you can see your results on the Github website.
+
+</details>
